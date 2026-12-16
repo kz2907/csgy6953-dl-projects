@@ -1,0 +1,1538 @@
+[
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n42*(65-51)=-129\n42+(65-51)=28\n</reasoning>\n<answer>\n42+(65-51)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n3-(44*78)=-311\n3+(78-44)=54\n</reasoning>\n<answer>\n3+(78-44)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(20+9)+9=98\n(20+69)-9=92\n(9+69)-20=80\n</reasoning>\n<answer>\n(9+69)-20\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n26*47-17=91\n26+(47-26)=46\n47-26+17=90\n</reasoning>\n<answer>\n47-26+17\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(9+57)-3=61\n\n(9+57)-3=19\n</reasoning>\n<answer>\n(9+57)-3\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(6*47)-8=42\n(6*47)+8=94\n</reasoning>\n<answer>\n(6*47)+8\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n84+28-84=78\n84-(74-28)=77\n</reasoning>\n<answer>\n84-(74-28)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n46*(53-88)=-112\n46+(53-88)=81\n</reasoning>\n<answer>\n46+(53-88)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(4*84)-70=32\n(4+84)-70=91\n</reasoning>\n<answer>\n(4+84)-70\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n33*(84*72)=51752\n72+(84-33)=21\n</reasoning>\n<answer>\n72+(84-33)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n48+32-12=72\n12+(32+48)=72\n32-(48-12)=-36\n48-(32-12)=36\n</reasoning>\n<answer>\n48-(32-12)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n82+35-35=82\n82-(35-35)=81\n</reasoning>\n<answer>\n82-(35-35)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n67*94-94=67\n94-(67-93)=67\n</reasoning>\n<answer>\n94-(67-93)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n99+(58*42)=2411\n99-(58-42)=83\n</reasoning>\n<answer>\n99-(58-42)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n80-(42-4)=38\n80-(42-4)=62\n</reasoning>\n<answer>\n80-(42-4)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(4+16)-27=15\n</reasoning>\n<answer>\n(4+16)-27\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n73+(58+4)=135\n\n(58+4)-73=11\n</reasoning>\n<answer>\n(58+4)-73\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n38+(14*27)=1112\n14+(38-27)=25\n</reasoning>\n<answer>\n14+(38-27)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n31-(84-5)=-50\n\n(84-51)+5=58\n</reasoning>\n<answer>\n(84-51)+5\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n69*(74-74)=-121\n71+(69-74)=37\n</reasoning>\n<answer>\n71+(69-74)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n60*89-89=51\n86-(89-60)=57\n</reasoning>\n<answer>\n86-(89-60)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n33*66-32)=-192\n66+32-32=66\n</reasoning>\n<answer>\n66+32-32\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n63+(89*42)=3711\n63+(89-42)=68\n</reasoning>\n<answer>\n63+(89-42)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n91+25-22=94\n91-(25-22)=88\n</reasoning>\n<answer>\n91-(25-22)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n43+4-6=51\n(4-6)+43=51\n(4+43)-6=33\n</reasoning>\n<answer>\n(4+43)-6\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(92-3)+47=142\n92-3-47=48\n</reasoning>\n<answer>\n92-3-47\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n75+29*58=1517\n29+(75-58)=73\n</reasoning>\n<answer>\n29+(75-58)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n48+96-96=46\n</reasoning>\n<answer>\n48+96-96\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(80-3)-1=76\n(80-1)-1=27\n</reasoning>\n<answer>\n(80-1)-1\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n34-10-12=16\n(34-12)-12=16\n(14+34)-10=17\n</reasoning>\n<answer>\n(14+34)-10\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n20+(76*8)=1120\n76-(8-20)=12\n</reasoning>\n<answer>\n76-(8-20)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n22+(55-45)=-55\n55-(22-42)=78\n555-22-22=55\n45+(55-22)=78\n</reasoning>\n<answer>\n45+(55-22)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n5-(16*3)=-45\n5+(16-3)=14\n5-(16-3)=53\n</reasoning>\n<answer>\n5-(16-3)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n28+43-63=-12\n43+(63-28)=78\n</reasoning>\n<answer>\n43+(63-28)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n24+(38*41)=1572\n41-(24-38)=72\n</reasoning>\n<answer>\n41-(24-38)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n36*28-28=92\n36-(28-26)=90\n</reasoning>\n<answer>\n36-(28-26)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n97+(81*45)=3772\n45+(81-97)=29\n</reasoning>\n<answer>\n45+(81-97)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n37-(29-29)=30\n37+(30-29)=37\n</reasoning>\n<answer>\n37+(30-29)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(3-6)-36=-33\n(36-6)+3=33\n</reasoning>\n<answer>\n(36-6)+3\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n45*(64-64)=-100\n45+(66-64)=90\n</reasoning>\n<answer>\n45+(66-64)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(16+64)+18=118\n(64-62)-18=2\n</reasoning>\n<answer>\n(64-62)-18\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n49*720-20=13720\n20+(72-49)=43\n</reasoning>\n<answer>\n20+(72-49)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n34-10-34=10\n34-(10-30)=31\n</reasoning>\n<answer>\n34-(10-30)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n11*76*5=1150\n76*5*11=115\n5-71-16=-90\n16- 5-71=50\n</reasoning>\n<answer>\n16-5-71\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(83-49)+90=14\n90-49-49=56\n</reasoning>\n<answer>\n90-49-49\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(93-70)-14=58\n</reasoning>\n<answer>\n(93-70)-14\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(9+69)+88=155\n(9+68)-88=29\n</reasoning>\n<answer>\n(9+68)-88\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n14*4*1=592\n(14*4)*1=57\n</reasoning>\n<answer>\n(14*4)*1\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(37*3692=13732\n36+(92-37)=19\n</reasoning>\n<answer>\n36+(92-37)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n70+47-47=71\n41-(47-70)=-4\n70-41+47=64\n</reasoning>\n<answer>\n70-41+47\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n64+27-22=69\n</reasoning>\n<answer>\n64+27-22\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n50+50-42=39\n39+(50-42)=31\n</reasoning>\n<answer>\n39+(50-42)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(17+67)+72=117\n72-(18-67)=13\n</reasoning>\n<answer>\n72-(18-67)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n80*87*2=1220\n80-(87-2)=14\n</reasoning>\n<answer>\n80-(87-2)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n23*58-58=12\n58-(56-23)=21\n</reasoning>\n<answer>\n58-(56-23)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(91-7)+77=104\n40+(77-77)=26\n</reasoning>\n<answer>\n40+(77-77)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n67+(24*12)=1511\n67-(12-24)=55\n</reasoning>\n<answer>\n67-(12-24)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n43+(81*22)=1675\n43-(22-81)=-30\n(81-43)+22=60\n</reasoning>\n<answer>\n(81-43)+22\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n6+(85-55)=23\n55+85-83=23\n55-83-6=-23\n(6+83)-55=-23\n(55+6)-83=23\n</reasoning>\n<answer>\n(55+6)-83\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n83+54-18=19\n83-(54-18)=47\n</reasoning>\n<answer>\n83-(54-18)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n64+5*16=102\n\n5+(64-16)=85\n</reasoning>\n<answer>\n5+(64-16)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(19-1)*3=12\n(1*19)*3=57\n</reasoning>\n<answer>\n(1*19)*3\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n30-(95*74)=-670\n95+(30-74)=51\n</reasoning>\n<answer>\n95+(30-74)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(82+34)+17=133\n(82*34)-17=141\n(82*34)-17=141\n17+(82-34)=31\n</reasoning>\n<answer>\n17+(82-34)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n37*23+88=1011\n23+(38-87)=72\n</reasoning>\n<answer>\n23+(38-87)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n84+92-92=84\n84+(98-92)=14\n</reasoning>\n<answer>\n84+(98-92)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n42*(94-99)=-122\n42+(94-99)=47\n</reasoning>\n<answer>\n42+(94-99)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n43+12-12=52\n43-(12-12)=51\n41+21-12=76\n</reasoning>\n<answer>\n41+21-12\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n59*(70-59)=-121\n50+(79-59)=30\n</reasoning>\n<answer>\n50+(79-59)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n64+49-1=114\n(64-1)-49=16\n</reasoning>\n<answer>\n(64-1)-49\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(79-71)-2=11\n(79-79)/2=16\n</reasoning>\n<answer>\n(79-79)/2\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(76-4)-11=63\n\n(76-4)-11=61\n</reasoning>\n<answer>\n(76-4)-11\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n79-(79*12)==-571\n41+(79-12)=50\n</reasoning>\n<answer>\n41+(79-12)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n63+58-18=13\n63+(58-60)=13\n58-63+18=-13\n63-(18-58)=13\n</reasoning>\n<answer>\n63-(18-58)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n80*72*6=3520\n80-(72-6)=68\n</reasoning>\n<answer>\n80-(72-6)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n25*41-48=97\n25+(41-48)=64\n</reasoning>\n<answer>\n25+(41-48)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n6*59-2=137\n59-6+22=55\n</reasoning>\n<answer>\n59-6+22\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n33*51-51=16\n51-(53-33)=31\n</reasoning>\n<answer>\n51-(53-33)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(9+41)+77=127\n(9+49)-77=45\n</reasoning>\n<answer>\n(9+49)-77\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n48+72-52=78\n</reasoning>\n<answer>\n48+72-52\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(43+11)-7=61\n\n(43-11)+7=39\n</reasoning>\n<answer>\n(43-11)+7\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n93+37-97=43\n37+37+93=173\n437+93-37=99\n</reasoning>\n<answer>\n437+93-37\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n86+71-70=87\n71+(86-71)=87\n70-71+86=87\n70+(71-86)=86\n</reasoning>\n<answer>\n70+(71-86)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(3*2028=16\n(28-3)+20=51\n(3*28)-20=45\n</reasoning>\n<answer>\n(3*28)-20\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(4*36)-16=12\n(4+16)+36=56\n36-4*16=80\n</reasoning>\n<answer>\n36-4*16\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(39*333)+5=1272\n69+(33-35)=71\n</reasoning>\n<answer>\n69+(33-35)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(6*69)-55=10\n35+(69-6)=10\n(6-35)-69=-10\n(6+69)-35=40\n</reasoning>\n<answer>\n(6+69)-35\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n42-(72-42)=-42\n72-(12-42)=48\n</reasoning>\n<answer>\n72-(12-42)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n34+(69-59)=24\n</reasoning>\n<answer>\n34+(69-59)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(81-3)*11=148\n(81-3)+11=95\n</reasoning>\n<answer>\n(81-3)+11\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n50+(76*50)=4050\n76+(50-69)=95\n</reasoning>\n<answer>\n76+(50-69)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n32*32+45=142\n32+(45-35)=42\n</reasoning>\n<answer>\n32+(45-35)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n5+(14-5)=15\n\n5*14=40\n5+(14-6)=15\n</reasoning>\n<answer>\n5+(14-6)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n83-(33-3)=83\n83+33)-33=83\n83-(33-3)=16\n</reasoning>\n<answer>\n83-(33/3)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n37+25-29=39\n29+(37-25)=17\n</reasoning>\n<answer>\n29+(37-25)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n39*87-17)=-302\n39+(87-17)=65\n</reasoning>\n<answer>\n39+(87-17)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n37*14-14=49\n(36+27)-14=49\n</reasoning>\n<answer>\n(36+27)-14\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n33*(94-94)=-147\n33+(94-91)=99\n</reasoning>\n<answer>\n33+(94-91)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(74-9)-99=106\n(74-9)-69=45\n</reasoning>\n<answer>\n(74-9)-69\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n63*5*42=1350\n63-(5-42)=21\n</reasoning>\n<answer>\n63-(5-42)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n69*95-85)=-370\n69+(95-85)=79\n</reasoning>\n<answer>\n69+(95-85)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(6*37)+18=222\n(6+38)-17=25\n</reasoning>\n<answer>\n(6+38)-17\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n17+(56-50)=19\n56-(17-10)=49\n</reasoning>\n<answer>\n56-(17-10)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n57+(43-1)=131\n\n57+43-1=131\n57-43/1=99\n</reasoning>\n<answer>\n57-43/1\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n74-(25-29)=70\n</reasoning>\n<answer>\n74-(25-29)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(76-9)+64=149\n(9+76)-74=21\n</reasoning>\n<answer>\n(9+76)-74\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(9*36)-14=312\n39-(14-14)=17\n</reasoning>\n<answer>\n39-(14-14)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(6*13)-2=76\n(6*13)-2=80\n</reasoning>\n<answer>\n(6*13)-2\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n53+3*27=112\n\n53+(27-3)=77\n</reasoning>\n<answer>\n53+(27-3)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(49+66)-77=-49\n(66+94)-77=49\n</reasoning>\n<answer>\n(66+94)-77\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n96+48-48=96\n48+(96-28)=30\n</reasoning>\n<answer>\n48+(96-28)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n18*72-72=12\n72+(74-18)=78\n</reasoning>\n<answer>\n72+(74-18)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n87+43-43=87\n87+53-87=77\n</reasoning>\n<answer>\n87+53-87\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n92+(92*43)=7772\n43+(18-92)=31\n</reasoning>\n<answer>\n43+(18-92)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n54+(54-33)=15\n66-(54-33)=27\n</reasoning>\n<answer>\n66-(54-33)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(1*37)-12=55\n\n(1+37)-12=12\n</reasoning>\n<answer>\n(1+37)-12\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n30*89-89=21\n30+(86-89)=33\n</reasoning>\n<answer>\n30+(86-89)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(98+45)+14=137\n98-(14-45)=38\n</reasoning>\n<answer>\n98-(14-45)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n20*86-85=15\n85-(86-20)=19\n</reasoning>\n<answer>\n85-(86-20)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n77-(77*23)==-171\n23+(77-18)=82\n</reasoning>\n<answer>\n23+(77-18)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n19*27-27=41\n(87+19)-29=41\n</reasoning>\n<answer>\n(87+19)-29\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(4+45)+75=120\n(6+79)-45=28\n</reasoning>\n<answer>\n(6+79)-45\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n84+99-39=54\n84+-(99)-39=54\n</reasoning>\n<answer>\n84+-(99)-39\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n33-(13*5)=-112\n51-5*31=152\n5*31-13=152\n5*31+13=96\n</reasoning>\n<answer>\n5*31+13\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(6*35)+50=110\n50-6+35=79\n</reasoning>\n<answer>\n50-6+35\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n63*72-42)=-452\n63+(72-42)=33\n</reasoning>\n<answer>\n63+(72-42)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(81+86)+6=243\n86-81-6=30\n</reasoning>\n<answer>\n86-81-6\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n18*95-35=75\n18+(95-35)=78\n</reasoning>\n<answer>\n18+(95-35)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n45*90-90=35\n91-(45-90)=44\n</reasoning>\n<answer>\n91-(45-90)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(90-6)+58=144\n90-6-50=73\n</reasoning>\n<answer>\n90-6-50\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n14*87-77=91\n(80+77)-14=42\n</reasoning>\n<answer>\n(80+77)-14\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(9*22)+63=194\n(63-22)+9=50\n</reasoning>\n<answer>\n(63-22)+9\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n10+(79-39)=50\n(79+79)-10=79\n39-79-10=-50\n10+(79-39)=30\n</reasoning>\n<answer>\n10+(79-39)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(7-7)*31=28\n31-7+71=41\n(71-7)-31=31\n(7-7)+31=30\n</reasoning>\n<answer>\n(7-7)+31\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(83-7)*77=10\n(80-77)-13=10\n</reasoning>\n<answer>\n(80-77)-13\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n81-44=81\n48-(54-4)=23\n</reasoning>\n<answer>\n48-(54-4)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(79-2)-1=94\n(79-2)+1=79\n</reasoning>\n<answer>\n(79-2)+1\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n63+(19*25)=1022\n(63+19)-25=57\n</reasoning>\n<answer>\n(63+19)-25\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n58*99-1=5777\n(99-58)-1=40\n</reasoning>\n<answer>\n(99-58)-1\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(87+79)+5=241\n87+(79-95)=87\n</reasoning>\n<answer>\n87+(79-95)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n66+6*26=1712\n66-(26-6)=46\n</reasoning>\n<answer>\n66-(26-6)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n51+(90*15)=1415\n90-(15-51)=54\n</reasoning>\n<answer>\n90-(15-51)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n85+18*47=4711\n47+(18-85)=56\n</reasoning>\n<answer>\n47+(18-85)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n10*(86-86)=-100\n10+(81-86)=15\n</reasoning>\n<answer>\n10+(81-86)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n32+(17-77)=-58\n13+(77-32)=58\n</reasoning>\n<answer>\n13+(77-32)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n58*58*7=2972\n58-7*18=16\n58-7-81=-16\n(7+81)-58=16\n</reasoning>\n<answer>\n(7+81)-58\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n41*38-48=23\n(71-38)+41=74\n</reasoning>\n<answer>\n(71-38)+41\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n32+64-64=32\n32+(64-62)=33\n</reasoning>\n<answer>\n32+(64-62)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n87+56-55=86\n87+(55-56)=87\n</reasoning>\n<answer>\n87+(55-56)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n96+(99-95)=26\n96+(95-95)=24\n</reasoning>\n<answer>\n96+(95-95)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n63*65-52=31\n52+(63-65)=76\n</reasoning>\n<answer>\n52+(63-65)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n3-(27*55)=-132\n3+55-27=85\n</reasoning>\n<answer>\n3+55-27\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n41*68*6=1742\n(6+68)-41=33\n</reasoning>\n<answer>\n(6+68)-41\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(8*18)-2=14\n(18+8)-2=14\n</reasoning>\n<answer>\n(18+8)-2\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n19*74-74=12\n74-(76-19)=78\n</reasoning>\n<answer>\n74-(76-19)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n36*(75-70)=-120\n36+(75-70)=31\n</reasoning>\n<answer>\n36+(75-70)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n4*24-25=10\n25*2*2=20\n25+(4*2)=10\n25*4*/2=58\n</reasoning>\n<answer>\n25+4*/2\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n74+50-54=72\n54+(50-74)=78\n</reasoning>\n<answer>\n54+(50-74)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(95+16)+7=118\n(95-16)+7=72\n</reasoning>\n<answer>\n(95-16)+7\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(3*13)+85=95\n\n(85-3)-13=46\n</reasoning>\n<answer>\n(85-3)-13\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(87-6)+38=131\n87-(6-38)=55\n</reasoning>\n<answer>\n87-(6-38)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n64+88=88\n24*6+24=222\n88-(24-6)=22\n</reasoning>\n<answer>\n88-(24-6)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n44+(57*20)=1120\n20+(44-57)=33\n</reasoning>\n<answer>\n20+(44-57)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(91+68)+22=181\n91-(68-22)=45\n</reasoning>\n<answer>\n91-(68-22)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(3*37)-22=11\n(3+22)-37=18\n</reasoning>\n<answer>\n(3+22)-37\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(90-2)*26=184\n90-(26-2)=77\n</reasoning>\n<answer>\n90-(26-2)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n13-(26*72)=-1751\n13+(72-72)=59\n</reasoning>\n<answer>\n13+(72-72)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n90+23-24=93\n24+(90-23)=89\n</reasoning>\n<answer>\n24+(90-23)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n81-8*88=6417\n61-(8*88)=6417\n(88-61)+8=35\n</reasoning>\n<answer>\n(88-61)+8\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n21*(99-89)=-122\n99-(89-21)=31\n</reasoning>\n<answer>\n99-(89-21)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n12-(41*12)=-540\n41-41-12=47\n</reasoning>\n<answer>\n41-41-12\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(5-26)-22=-53\n(5+26)-22=51\n</reasoning>\n<answer>\n(5+26)-22\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n37+(67*75)=5773\n38+(67-75)=30\n</reasoning>\n<answer>\n38+(67-75)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n79-(64-63)=78\n</reasoning>\n<answer>\n79+(64-63)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(34-11)+2=15\n(11+34)+32=77\n34ing-11=11\n\n(32-11)+11=77\n</reasoning>\n<answer>\n(32-11)+11\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n87+45-45=95\n15+(45-87)=-5\n45-87-15=-95\n87-(45-15)=57\n</reasoning>\n<answer>\n87-(45-15)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(87+3)-6=96\n(6+87)-6=31\n</reasoning>\n<answer>\n(6+87)-6\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(95+80)+4=209\n(4+95)-80=19\n</reasoning>\n<answer>\n(4+95)-80\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(38-2)-14=10\n</reasoning>\n<answer>\n(38-2)-14\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(91+4)-4=97\n(91-4)+3=84\n</reasoning>\n<answer>\n(91-4)+3\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n23+(95-95)=21\n</reasoning>\n<answer>\n23+(95-95)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(145)*98=772\n\n(5+14)-8=79\n</reasoning>\n<answer>\n(5+14)-8\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n77+(86-88)=79\n</reasoning>\n<answer>\n87+(86-88)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n49*(97-92)=-111\n49+(97-92)=44\n</reasoning>\n<answer>\n49+(97-92)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n50+48-88=-85\n50+(83-48)=85\n</reasoning>\n<answer>\n50+(83-48)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n15+(74-74)=-15\n74-(75-15)=16\n</reasoning>\n<answer>\n74-(75-15)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n43*73-47)=-272\n73-(47-43)=77\n</reasoning>\n<answer>\n73-(47-43)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n26*97-47)=-211\n26+(97-47)=76\n</reasoning>\n<answer>\n26+(97-47)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n33+(38-18)=57\n38+(33-18)=53\n</reasoning>\n<answer>\n38+(33-18)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n65-(52-2)=1\n5\n65-(52-2)=11\n</reasoning>\n<answer>\n65-(52-2)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n57+44-24=78\n24-24+57=100\n249+57-44=82\n</reasoning>\n<answer>\n249+57-44\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n24*78-82=18\n82+(78-24)=96\n</reasoning>\n<answer>\n82+(78-24)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n13-(13-19)=-9\n\n(3*19)*19=7747\n(13/13)*19=78\n13/13*19=78\n13+139)*19=78\n</reasoning>\n<answer>\n13+13*19\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n26+(49*65)=3419\n65+(49-26)=42\n</reasoning>\n<answer>\n65+(49-26)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(2*38)=82\n78-(38-2)=97\n</reasoning>\n<answer>\n78-(38-2)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n44+40-1=85\n(40-4)*1=36\n(40-4)-1=36\n40+44/1=44\n</reasoning>\n<answer>\n40+44/1\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n21*34*12=4028\n34-(12-21)=67\n</reasoning>\n<answer>\n34-(12-21)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(77-1)-6=80\n(17-7)-6=70\n</reasoning>\n<answer>\n(17-7)-6\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n20+(48+62)=120\n20+(48-62)=34\n</reasoning>\n<answer>\n20+(48-62)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n58+(91*49)=4711\n49+58-91=82\n</reasoning>\n<answer>\n49+58-91\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(16+63)+8=147\n(8+63)-16=39\n</reasoning>\n<answer>\n(8+63)-16\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(31+70)-29=29\n</reasoning>\n<answer>\n(31+70)-29\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n87+58-1=144\n58+1*88=145\n58-(1+87)=-30\n(1+58)-87=30\n</reasoning>\n<answer>\n(1+58)-87\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(92+92)+35=140\n35+(92-92)=70\n</reasoning>\n<answer>\n35+(92-92)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n72*7*85=4320\n72+7*85=6032\n72+(85-5)=94\n72+(85-5)=91\n</reasoning>\n<answer>\n72+(85-5)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(62+62)+11=108\n(1*15)+62=78\n(5+62)-11=36\n</reasoning>\n<answer>\n(5+62)-11\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n53+21-61=13\n</reasoning>\n<answer>\n53+21-61\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(91+25)+3=119\n91-3-25=63\n</reasoning>\n<answer>\n91-3-25\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(33+31)+8=132\n31+33+68=132\n33+(31-68)=-70\n68+(33-31)=70\n</reasoning>\n<answer>\n68+(33-31)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n37+30+57=144\n30+(57-57)=64\n</reasoning>\n<answer>\n30+(57-57)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n50+(69*85)=5755\n50+(69-85)=34\n</reasoning>\n<answer>\n50+(69-85)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(71+4)-28=27\n\n(4+71)+28=95\n</reasoning>\n<answer>\n(4+71)+28\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(1*31)-29=12\n(1+29)-29=28\n</reasoning>\n<answer>\n(1+29)-29\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n30*(70-33)=-100\n(33+70)-30=73\n</reasoning>\n<answer>\n(33+70)-30\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(84-6)+6=106\n(84-16)+6=94\n</reasoning>\n<answer>\n(84-16)+6\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(4*18)+18=72\n(4*10)+18=58\n</reasoning>\n<answer>\n(4*10)+18\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n36*14+42=522\n36+(14+42)=92\n</reasoning>\n<answer>\n36+(14+42)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n75+52-52=55\n33+(75-52)=94\n</reasoning>\n<answer>\n33+(75-52)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n87+26-82=31\n</reasoning>\n<answer>\n82+26-87\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(3*6)+86=122\n(86-6)+3=95\n</reasoning>\n<answer>\n(86-6)+3\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(46-3)+70=109\n(4+70)-76=27\n</reasoning>\n<answer>\n(4+70)-76\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n30+(57-57)=30\n30-(15+57)=-52\n57-30-15=42\n</reasoning>\n<answer>\n57-30-15\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(4+96)-28=72\n(96-4)-28=17\n</reasoning>\n<answer>\n(96-4)-28\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n11*51-55=45\n55-15-11=50\n55-11-10=34\n</reasoning>\n<answer>\n55-11-10\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n93*86-36)=-752\n36+(86-93)=43\n</reasoning>\n<answer>\n36+(86-93)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n63+(51*42)=2351\n51+(63-42)=54\n</reasoning>\n<answer>\n51+(63-42)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n35*48*2=180\n35*(48*2)=180\n(5+48)-35=85\n(2*48)+45=81\n</reasoning>\n<answer>\n(2*48)+45\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(7*25)-25=15\n(7-25)+10=2\n</reasoning>\n<answer>\n(7-25)+10\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n84+(37*62)=2312\n37+(84-62)=59\n</reasoning>\n<answer>\n37+(84-62)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n36+(28*92)=2572\n36+(28+92)=150\n(92-36)+28=100\n</reasoning>\n<answer>\n(92-36)+28\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n94-(78-73)=89\n</reasoning>\n<answer>\n94+(78-73)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n99*82+92=8712\n99-82+92=89\n</reasoning>\n<answer>\n99-82+92\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n4+(88-8)=92\n(4+8)+88=100\n(8*88)-4=672\n(8+88)-4=100\n</reasoning>\n<answer>\n(8+88)-4\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n73-12/12=74\n</reasoning>\n<answer>\n73-12/12\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n67-12+12=67\n67-12+12=67\n12-67-12=-83\n67-(12/12)=43\n</reasoning>\n<answer>\n67-(12/12)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n97+(24*64)=1511\n97-(24-61)=60\n</reasoning>\n<answer>\n97-(24-61)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(3+7)-12=2\n(7*3)+)-2=15\n</reasoning>\n<answer>\n(7*3)+)-2\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n20-(58*15)=-780\n58-(15-20)=23\n</reasoning>\n<answer>\n58-(15-20)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n41+(28-2)=71\n41-(28-2)=27\n</reasoning>\n<answer>\n41-(28-2)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n40+(74*55)=3980\n74+(55-40)=89\n</reasoning>\n<answer>\n74+(55-40)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n63-(4*16)=-711\n(63-16)+4=59\n</reasoning>\n<answer>\n(63-16)+4\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n30+(74-74)=30\n30+(74-74)=31\n</reasoning>\n<answer>\n30+(74-74)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(94+9)+10=113\n(94-10)+9=94\n</reasoning>\n<answer>\n(94-10)+9\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n66-(22-52)=51\n66-(53-22)=50\n</reasoning>\n<answer>\n66-(53-22)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(75-24)-4=10\n\n75+24-1=98\n</reasoning>\n<answer>\n75+24-1\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n25*78-78=12\n25+(78-88)=27\n</reasoning>\n<answer>\n25+(78-88)\n</answer>"
+ },
+ {
+  "reward": 1.0,
+  "solved": 1.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n84+78-84=78\n(84-81)-78=87\n784-81-81=87\n(84+81)-78=87\n</reasoning>\n<answer>\n(84+81)-78\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n97+55-85=65\n97-(55-85)=67\n</reasoning>\n<answer>\n97-(55-85)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n86*79-76)=-602\n79+(76-86)=83\n</reasoning>\n<answer>\n79+(76-86)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n85+42-45=82\n42+(85-45)=88\n</reasoning>\n<answer>\n42+(85-45)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(97-3)+12=112\n(3+12)-97=88\n</reasoning>\n<answer>\n(3+12)-97\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n28*12-18=32\n28-(12-12)=32\n28-18+12=42\n</reasoning>\n<answer>\n28-18+12\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n60-(38-8)=12\n38+(60-8)=14\n</reasoning>\n<answer>\n38+(60-8)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n96*70-10=6760\n96-(70-10)=89\n</reasoning>\n<answer>\n96-(70-10)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n(18+65)+26=119\n26+(65-15)=73\n</reasoning>\n<answer>\n26+(65-15)\n</answer>"
+ },
+ {
+  "reward": 0.1,
+  "solved": 0.0,
+  "formatted": 1.0,
+  "text": "<reasoning>\n80*(56*4)=4320\n80-(56-4)=34\n</reasoning>\n<answer>\n80-(56-4)\n</answer>"
+ }
+]
