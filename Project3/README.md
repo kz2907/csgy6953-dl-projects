@@ -34,7 +34,9 @@ Scores are the percent of the paper's 256 test problems solved. Each run was don
 
 - [ ] **1. Run random steps at learning rate 1e-4** (job submitted December 16). This is the fair comparison with the 40.6%.
 - [ ] **2. Run the "skip blank steps" experiment** (explained below). We'll decide after seeing the result of step 1.
-- [ ] **3. Make plots** of learning curves and final scores.
+- [ ] **3. Make plots** of learning curves and final scores. `stepsel/plots.py` draws them and
+  `stepsel/figures/` holds the current versions; it finds runs by itself, so re-run it once step 1
+  lands and the new arm appears on its own.
 - [ ] **4. Study what goes wrong.** In the 40.6% run, 186 of 256 answers use the same pattern, `(a-b)+c`, and
   validation accuracy fell to 2.7% partway through before recovering.
 - [ ] **5. Write the report** (8 pages maximum).
@@ -78,6 +80,7 @@ With one run per method, a small difference could be luck. This would take about
 - `diffusion.py`: sampling and step selection
 - `tasks.py`: data splits, prompts and scoring
 - `modeling_a2d_qwen3.py`: model code
+- `plots.py`: figures and a results table for the report, built from `runs/`
 - `test_stepsel.py`: tests
 - `probe.py`: early diagnostic script
 - `*.sbatch`: Slurm jobs
@@ -106,6 +109,13 @@ From `stepsel/`:
 python sft.py --out runs/pilot2_79695/sft   # warm-up; weights are not in this repo
 sbatch lr.sbatch 1e-4                       # high-entropy steps
 sbatch random_lr.sbatch 1e-4                # random steps, same settings
+```
+
+Figures and a results table, from whatever is in `runs/` (needs only matplotlib, no GPU):
+
+```bash
+python plots.py            # -> figures/
+python plots.py --dark     # same figures on a dark background, for slides
 ```
 
 Training ran on one A100. A 120-iteration run takes about 1.5 hours and 33 GB of GPU memory.
