@@ -33,8 +33,7 @@ Scores are the percent of the paper's 256 test problems solved. Each run was don
 ### Still to do
 
 - [ ] **1. Run random steps at learning rate 1e-4** (job submitted December 16). This is the fair comparison with the 40.6%.
-- [ ] **2. Test our own idea: random steps that skip blank ones.** About 60% of the steps random picks only fill
-  blank space after the answer, while high-entropy picks almost none. High-entropy might win only because it avoids them.
+- [ ] **2. Run the "skip blank steps" experiment** (explained below). We'll decide after seeing the result of step 1.
 - [ ] **3. Make plots** of learning curves and final scores.
 - [ ] **4. Study what goes wrong.** In the 40.6% run, 186 of 256 answers use the same pattern, `(a-b)+c`, and
   validation accuracy fell to 2.7% partway through before recovering.
@@ -43,6 +42,34 @@ Scores are the percent of the paper's 256 test problems solved. Each run was don
 **Only if we have time**
 
 - [ ] Repeat the random and high-entropy runs at 1e-4 with a different random seed, to check that the result wasn't luck.
+
+## The "skip blank steps" experiment
+
+This is our proposed extension of the paper. It has not been run yet.
+
+**The problem.** The model always fills 128 slots over its 64 steps, but most answers are much shorter than that. It
+fills the remaining slots with blanks (padding), so many steps only write blanks. Training on those steps
+probably teaches the model little about solving the puzzle.
+
+- **Random picking** wastes much of its training this way: about 60% of the steps it picks are blank.
+- **High-entropy picking** almost never picks blank steps early in training, because the model is very sure about
+  blanks and this method picks the steps it is unsure about.
+
+**The question.** If high-entropy beats random, there are two possible reasons:
+
+- **A:** Steps where the model is unsure really are better to train on.
+- **B:** High-entropy just avoids wasting training on blanks.
+
+**The experiment.** Train with random picking again, but only pick from steps that write real text. Everything else
+stays the same as the random run at learning rate 1e-4. Then compare the scores:
+
+| Result | What it suggests |
+|---|---|
+| Scores about the same as high-entropy | B: skipping blanks may be enough |
+| High-entropy still scores clearly higher | A: unsure steps are better to train on |
+
+With one run per method, a small difference could be luck. This would take about 1.5 hours on one A100, using the
+`--exclude_padding` option in `train.py`.
 
 ## Files (`stepsel/`)
 
