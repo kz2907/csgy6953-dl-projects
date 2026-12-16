@@ -1,0 +1,4 @@
+{"kind": "eval", "split": "val", "iter": 0, "reward": 0.00576171875, "solved": 0.0009765625, "formatted": 0.048828125}
+{"kind": "eval", "split": "test", "iter": 0, "reward": 0.00439453125, "solved": 0.001953125, "formatted": 0.0263671875}
+{"kind": "eval", "split": "paper_test", "iter": 0, "reward": 0.0015625, "solved": 0.0, "formatted": 0.015625}
+{"kind": "done", "hours": 0.13672066423628065, "peak_gb": 11.648728576}

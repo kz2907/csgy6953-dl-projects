@@ -1,0 +1,15 @@
+#!/bin/bash
+#SBATCH --job-name=p3-lr
+#SBATCH --account=cs_gy_6923-2026fa
+#SBATCH --partition=c12m85-a100-1
+#SBATCH --cpus-per-task=12
+#SBATCH --mem=48G
+#SBATCH --gres=gpu:1
+#SBATCH --time=04:00:00
+#SBATCH --output=/scratch/kz2907/dl_proj3/stepsel/logs/%x_%j.out
+source /scratch/kz2907/dl_proj3/stepsel/env.sh
+export HF_HUB_OFFLINE=1
+set -e
+# Same as pilot 2 (high entropy, 25%) except for the learning rate: sbatch lr.sbatch 1e-4
+python train.py --model runs/pilot2_79695/sft --task countdown --rule high_entropy --frac 0.25 \
+  --lr $1 --iters 120 --eval_every 20 --out runs/lr_$SLURM_JOB_ID/lr$1
