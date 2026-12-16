@@ -12,4 +12,4 @@ export HF_HUB_OFFLINE=1
 set -e
 # Same as pilot 2 (high entropy, 25%) except for the learning rate: sbatch lr.sbatch 1e-4
 python train.py --model runs/pilot2_79695/sft --task countdown --rule high_entropy --frac 0.25 \
-  --lr $1 --iters 120 --eval_every 20 --out runs/lr_$SLURM_JOB_ID/lr$1
+  --lr $1 --seed ${2:-0} --iters 120 --eval_every 20 --out runs/lr_$SLURM_JOB_ID/lr$1

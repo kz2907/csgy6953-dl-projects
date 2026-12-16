@@ -12,14 +12,23 @@
   - **High-entropy** (the paper's method): the steps where the model was most unsure.
   - **Random** (the baseline): any 16 steps.
 
-**We don't have an answer yet.** The best high-entropy run solved 40.6%, but random has not finished with the same
-settings, so there is nothing fair to compare it with.
+**High-entropy is ahead so far, but we don't know why yet.** With the same settings, it beat random with both random
+seeds, solving 42.6% on average vs. 28.5%. Two seeds are too few to be sure. High-entropy might also win only because
+it avoids steps that write blanks (see "The skip blank steps experiment" below).
+
+## Plan
+
+1. **Reproduce a result from the paper.** Score the authors' released 8B model with their own evaluation script and
+   compare it with their published number. This checks their model, but not whether high-entropy beats random,
+   because they did not release a random-steps model.
+2. **Run our own experiment.** Test whether high-entropy still beats random on a much smaller model (0.6B),
+   and whether that is only because it avoids blank steps.
 
 ## Checklist
 
 ### Done
 
-Scores are the percent of the paper's 256 test problems solved. Each run was done once.
+Scores are the percent of the paper's 256 test problems solved. All runs in this table used seed 0.
 
 | | What we ran | Learning rate | RL iterations | Solved | What it tells us |
 |---|---|---|---|---|---|
@@ -28,50 +37,70 @@ Scores are the percent of the paper's 256 test problems solved. Each run was don
 | ✅ | RL, random steps | 3e-5 | 80 | 19.1% | Slightly better than the warm-up |
 | ✅ | RL, high-entropy steps | 3e-5 | 80 | 22.3% | Too close to random to call |
 | ✅ | RL, high-entropy steps | 1e-4 | 120 | **40.6%** | Best score, but training was unstable |
+| ✅ | RL, random steps | 1e-4 | 120 | 33.6% | Fair comparison with the 40.6%: 7 points behind |
 | ✅ | RL, high-entropy steps | 3e-4 | 120 | 17.2% | Learning rate is too high |
+
+We then repeated the two main runs (learning rate 1e-4, 120 iterations) with seed 1:
+
+| Steps | Seed 0 | Seed 1 | Average |
+|---|---|---|---|
+| High-entropy | 40.6% | 44.5% | **42.6%** |
+| Random | 33.6% | 23.4% | 28.5% |
+
+High-entropy also won with both seeds on our own test split (30.9% vs. 29.7%, then 34.4% vs. 19.5%). The size of the
+gap varies a lot between seeds. The seed 1 runs are jobs 81067 (high-entropy) and 81068 (random).
 
 ### Still to do
 
-- [ ] **1. Run random steps at learning rate 1e-4** (job submitted December 16). This is the fair comparison with the 40.6%.
-- [ ] **2. Run the "skip blank steps" experiment** (explained below). We'll decide after seeing the result of step 1.
+- [ ] **1. Score the paper's checkpoints** (job 81287, started December 16). Percent solved on the same 256
+  problems, with 128-token answers:
+
+  | LLaDA-8B model | Paper | Ours |
+  |---|---|---|
+  | Original, no RL | 20.7% | pending |
+  | EGSPO (high-entropy steps) | 82.0% | pending |
+  | EGSPO-SA (the paper's full method) | 84.0% | pending |
+
+- [ ] **2. Run the "skip blank steps" experiment** (explained below). Started December 16.
+  - Seed 0: job 81291
+  - Seed 1: job 81292
 - [ ] **3. Make plots** of learning curves and final scores. `stepsel/plots.py` draws them and
-  `stepsel/figures/` holds the current versions; it finds runs by itself, so re-run it once step 1
-  lands and the new arm appears on its own.
+  `stepsel/figures/` holds the current versions; it finds runs by itself, so re-run it when a new run lands.
 - [ ] **4. Study what goes wrong.** In the 40.6% run, 186 of 256 answers use the same pattern, `(a-b)+c`, and
   validation accuracy fell to 2.7% partway through before recovering.
 - [ ] **5. Write the report** (8 pages maximum).
 
-**Only if we have time**
-
-- [ ] Repeat the random and high-entropy runs at 1e-4 with a different random seed, to check that the result wasn't luck.
+**Not doing:** any training of the 8B model.
 
 ## The "skip blank steps" experiment
 
-This is our proposed extension of the paper. It has not been run yet.
+**The problem.** The model always takes 64 steps, but many of them only write blanks (padding) after the answer is
+finished. Training on those steps probably teaches it little about the puzzle. In our four main runs, this is the
+share of the training steps picked that were blank:
 
-**The problem.** The model always fills 128 slots over its 64 steps, but most answers are much shorter than that. It
-fills the remaining slots with blanks (padding), so many steps only write blanks. Training on those steps
-probably teaches the model little about solving the puzzle.
+| Steps | Seed 0 | Seed 1 |
+|---|---|---|
+| High-entropy | 10% | 7% |
+| Random | 57% | 58% |
 
-- **Random picking** wastes much of its training this way: about 60% of the steps it picks are blank.
-- **High-entropy picking** almost never picks blank steps early in training, because the model is very sure about
-  blanks and this method picks the steps it is unsure about.
-
-**The question.** If high-entropy beats random, there are two possible reasons:
+So there are two possible reasons why high-entropy wins:
 
 - **A:** Steps where the model is unsure really are better to train on.
-- **B:** High-entropy just avoids wasting training on blanks.
+- **B:** High-entropy just wastes less training on blanks.
 
-**The experiment.** Train with random picking again, but only pick from steps that write real text. Everything else
-stays the same as the random run at learning rate 1e-4. Then compare the scores:
+**The experiment.** Train with random picking again, but only pick from steps that write real text (the
+`--exclude_padding` option in `train.py`). Everything else stays the same as the random runs at learning rate 1e-4.
 
 | Result | What it suggests |
 |---|---|
-| Scores about the same as high-entropy | B: skipping blanks may be enough |
-| High-entropy still scores clearly higher | A: unsure steps are better to train on |
+| About the same as high-entropy (42.6%) | B: skipping blanks may be enough |
+| About the same as plain random (28.5%) | A: unsure steps are better to train on |
+| In between | Both may play a part |
 
-With one run per method, a small difference could be luck. This would take about 1.5 hours on one A100, using the
-`--exclude_padding` option in `train.py`.
+If an answer has fewer than 16 non-blank steps, we train on all of them, so these runs may train on fewer steps in
+total. The `pairs` value in each `log.jsonl` records how many were used (768 per iteration in the other runs).
+
+With two seeds, this is evidence, not proof. Each run takes about 1.5 hours on one A100.
 
 ## Files (`stepsel/`)
 
@@ -83,6 +112,7 @@ With one run per method, a small difference could be luck. This would take about
 - `plots.py`: figures and a results table for the report, built from `runs/`
 - `test_stepsel.py`: tests
 - `probe.py`: early diagnostic script
+- `eval_paper.sbatch`, `score_paper.py`: score the paper's released checkpoints with the authors' code
 - `*.sbatch`: Slurm jobs
 - `runs/`: saved configs, metrics and sample outputs (no model weights)
 
@@ -103,12 +133,33 @@ download the model `dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1` and the dataset
 
 ## Running
 
-From `stepsel/`:
+### Reproduce the paper's score
+
+From `stepsel/`, download the base model and the two Countdown adapters (about 17 GB), then submit the job:
+
+```bash
+hf download GSAI-ML/LLaDA-8B-Instruct --revision 08b83a6feb34df1a6011b80c3c00c7563e963b07
+hf download fatemehdoudi97/egspo-llada-8b --revision d0a5fa17f61c0a70891be92b38bd30dd3ec651f0 \
+  --include "countdown/*/adapter_*"
+sbatch eval_paper.sbatch   # writes runs/paper_eval_<job id>/scores.json
+```
+
+The authors' scorer uses `tiktoken`, which downloads a file the first time it runs. If compute nodes are offline, run
+`python -c "import tiktoken; tiktoken.get_encoding('cl100k_base')"` on a login node first, with
+`TIKTOKEN_CACHE_DIR` set as in the job script.
+
+### Run our experiment
+
+From `stepsel/`. The second argument is the random seed (default 0):
 
 ```bash
 python sft.py --out runs/pilot2_79695/sft   # warm-up; weights are not in this repo
-sbatch lr.sbatch 1e-4                       # high-entropy steps
-sbatch random_lr.sbatch 1e-4                # random steps, same settings
+sbatch lr.sbatch 1e-4 0                     # high-entropy steps
+sbatch random_lr.sbatch 1e-4 0              # random steps, same settings
+sbatch lr.sbatch 1e-4 1                     # repeat both with seed 1
+sbatch random_lr.sbatch 1e-4 1
+sbatch random_skip.sbatch 1e-4 0            # random steps that skip blanks
+sbatch random_skip.sbatch 1e-4 1
 ```
 
 Figures and a results table, from whatever is in `runs/` (needs only matplotlib, no GPU):

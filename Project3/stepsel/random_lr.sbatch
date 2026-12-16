@@ -12,4 +12,4 @@ export HF_HUB_OFFLINE=1
 set -e
 # Random-step baseline for lr.sbatch: identical except for --rule. Usage: sbatch random_lr.sbatch 1e-4
 python train.py --model runs/pilot2_79695/sft --task countdown --rule random --frac 0.25 \
-  --lr $1 --iters 120 --eval_every 20 --out runs/random_lr_$SLURM_JOB_ID/rand_lr$1
+  --lr $1 --seed ${2:-0} --iters 120 --eval_every 20 --out runs/random_lr_$SLURM_JOB_ID/rand_lr$1

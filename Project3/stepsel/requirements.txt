@@ -10,3 +10,4 @@ pandas==2.3.3
 numpy==2.3.3
 matplotlib
 pytest
+tiktoken==0.14.0
