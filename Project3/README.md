@@ -33,13 +33,12 @@ Scores are the percent of the paper's 256 test problems solved. Each run was don
 ### Still to do
 
 - [ ] **1. Run random steps at learning rate 1e-4** (job submitted December 16). This is the fair comparison with the 40.6%.
-- [ ] **2. Repeat both methods at 1e-4 with a different random seed**, to check that the result wasn't luck.
-- [ ] **3. Test our own idea: random steps that skip blank ones.** About 60% of the steps random picks only fill
+- [ ] **2. Test our own idea: random steps that skip blank ones.** About 60% of the steps random picks only fill
   blank space after the answer, while high-entropy picks almost none. High-entropy might win only because it avoids them.
-- [ ] **4. Make plots** of learning curves and final scores.
-- [ ] **5. Study what goes wrong.** In the 40.6% run, 186 of 256 answers use the same pattern, `(a-b)+c`, and
+- [ ] **3. Make plots** of learning curves and final scores.
+- [ ] **4. Study what goes wrong.** In the 40.6% run, 186 of 256 answers use the same pattern, `(a-b)+c`, and
   validation accuracy fell to 2.7% partway through before recovering.
-- [ ] **6. Write the report** (8 pages maximum).
+- [ ] **5. Write the report** (8 pages maximum).
 
 ## Files (`stepsel/`)
 
