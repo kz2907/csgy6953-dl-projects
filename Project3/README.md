@@ -12,9 +12,9 @@
   - **High-entropy** (the paper's method): the steps where the model was most unsure.
   - **Random** (the baseline): any 16 steps.
 
-**High-entropy is ahead so far, but we don't know why yet.** With the same settings, it beat random with both random
-seeds, solving 42.6% on average vs. 28.5%. Two seeds are too few to be sure. High-entropy might also win only because
-it avoids steps that write blanks (see "The skip blank steps experiment" below).
+**High-entropy is ahead so far, and avoiding blank steps seems to explain part of its lead.** It solved 42.6% on average,
+vs. 36.9% for random steps that skip blanks and 28.5% for plain random. Two seeds are too few to be sure.
+**See [RESULTS.md](RESULTS.md) for all the main results.**
 
 ## Plan
 
@@ -50,20 +50,10 @@ We then repeated the two main runs (learning rate 1e-4, 120 iterations) with see
 High-entropy also won with both seeds on our own test split (30.9% vs. 29.7%, then 34.4% vs. 19.5%). The size of the
 gap varies a lot between seeds. The seed 1 runs are jobs 81067 (high-entropy) and 81068 (random).
 
-### Still to do
+### Remaining steps
 
-- [ ] **1. Score the paper's checkpoints** (job 81287, started December 16). Percent solved on the same 256
-  problems, with 128-token answers:
-
-  | LLaDA-8B model | Paper | Ours |
-  |---|---|---|
-  | Original, no RL | 20.7% | pending |
-  | EGSPO (high-entropy steps) | 82.0% | pending |
-  | EGSPO-SA (the paper's full method) | 84.0% | pending |
-
-- [ ] **2. Run the "skip blank steps" experiment** (explained below). Started December 16.
-  - Seed 0: job 81291
-  - Seed 1: job 81292
+- [x] **1. Score the paper's checkpoints** (job 81287). See [RESULTS.md](RESULTS.md).
+- [x] **2. Run the "skip blank steps" experiment** (jobs 81291 and 81292). See [RESULTS.md](RESULTS.md).
 - [ ] **3. Make plots** of learning curves and final scores.
 - [ ] **4. Study what goes wrong.** In the 40.6% run, 186 of 256 answers use the same pattern, `(a-b)+c`, and
   validation accuracy fell to 2.7% partway through before recovering.
@@ -99,7 +89,7 @@ So there are two possible reasons why high-entropy wins:
 If an answer has fewer than 16 non-blank steps, we train on all of them, so these runs may train on fewer steps in
 total. The `pairs` value in each `log.jsonl` records how many were used (768 per iteration in the other runs).
 
-With two seeds, this is evidence, not proof. Each run takes about 1.5 hours on one A100.
+**The result:** in between, at 36.9% (see [RESULTS.md](RESULTS.md)). With two seeds, this is evidence, not proof. Each run takes about 1.5 hours on one A100.
 
 ## Files (`stepsel/`)
 

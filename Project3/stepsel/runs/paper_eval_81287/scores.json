@@ -1,0 +1,17 @@
+{
+  "countdown_countdown_egspo_128_64": {
+    "correct": 182,
+    "total": 256,
+    "solved": 0.7109375
+  },
+  "countdown_countdown_egsposa_128_64": {
+    "correct": 195,
+    "total": 256,
+    "solved": 0.76171875
+  },
+  "countdown_instruct_128_64": {
+    "correct": 53,
+    "total": 256,
+    "solved": 0.20703125
+  }
+}
