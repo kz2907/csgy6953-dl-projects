@@ -12,22 +12,23 @@
   - **High-entropy** (the paper's method): the steps where the model was most unsure.
   - **Random** (the baseline): any 16 steps.
 
-**We don't have a firm answer yet.** With the same settings, high-entropy solved 40.6% and random solved 33.6%. That
-favors high-entropy, but with one run each, the gap could be luck. On our own test split it is much smaller
-(30.9% vs. 29.7%).
+**High-entropy is ahead so far, but we don't know why yet.** With the same settings, it beat random with both random
+seeds, solving 42.6% on average vs. 28.5%. Two seeds are too few to be sure. High-entropy might also win only because
+it avoids steps that write blanks (see "The skip blank steps experiment" below).
 
 ## Plan
 
 1. **Reproduce a result from the paper.** Score the authors' released 8B model with their own evaluation script and
    compare it with their published number. This checks their model, but not whether high-entropy beats random,
    because they did not release a random-steps model.
-2. **Run our own experiment.** Test whether high-entropy still beats random on a much smaller model (0.6B).
+2. **Run our own experiment.** Test whether high-entropy still beats random on a much smaller model (0.6B),
+   and whether that is only because it avoids blank steps.
 
 ## Checklist
 
 ### Done
 
-Scores are the percent of the paper's 256 test problems solved. Each run was done once.
+Scores are the percent of the paper's 256 test problems solved. All runs in this table used seed 0.
 
 | | What we ran | Learning rate | RL iterations | Solved | What it tells us |
 |---|---|---|---|---|---|
@@ -36,13 +37,23 @@ Scores are the percent of the paper's 256 test problems solved. Each run was don
 | ✅ | RL, random steps | 3e-5 | 80 | 19.1% | Slightly better than the warm-up |
 | ✅ | RL, high-entropy steps | 3e-5 | 80 | 22.3% | Too close to random to call |
 | ✅ | RL, high-entropy steps | 1e-4 | 120 | **40.6%** | Best score, but training was unstable |
-| ✅ | RL, random steps | 1e-4 | 120 | 33.6% | Fair comparison with the 40.6%: behind, but not clearly |
+| ✅ | RL, random steps | 1e-4 | 120 | 33.6% | Fair comparison with the 40.6%: 7 points behind |
 | ✅ | RL, high-entropy steps | 3e-4 | 120 | 17.2% | Learning rate is too high |
+
+We then repeated the two main runs (learning rate 1e-4, 120 iterations) with seed 1:
+
+| Steps | Seed 0 | Seed 1 | Average |
+|---|---|---|---|
+| High-entropy | 40.6% | 44.5% | **42.6%** |
+| Random | 33.6% | 23.4% | 28.5% |
+
+High-entropy also won with both seeds on our own test split (30.9% vs. 29.7%, then 34.4% vs. 19.5%). The size of the
+gap varies a lot between seeds. The seed 1 runs are jobs 81067 (high-entropy) and 81068 (random).
 
 ### Still to do
 
-- [ ] **1. Score the paper's checkpoints** (job 81101, submitted December 16). Percent solved on the same 256 problems,
-  with 128-token answers:
+- [ ] **1. Score the paper's checkpoints** (job 81287, started December 16). Percent solved on the same 256
+  problems, with 128-token answers:
 
   | LLaDA-8B model | Paper | Ours |
   |---|---|---|
@@ -50,17 +61,45 @@ Scores are the percent of the paper's 256 test problems solved. Each run was don
   | EGSPO (high-entropy steps) | 82.0% | pending |
   | EGSPO-SA (the paper's full method) | 84.0% | pending |
 
-- [ ] **2. Repeat our two main runs with seed 1** (submitted December 16), to see whether the 7-point gap holds up.
-  All runs in the table above used seed 0.
-  - High-entropy steps, learning rate 1e-4: job 81067
-  - Random steps, learning rate 1e-4: job 81068
+- [ ] **2. Run the "skip blank steps" experiment** (explained below). Started December 16.
+  - Seed 0: job 81291
+  - Seed 1: job 81292
 - [ ] **3. Make plots** of learning curves and final scores.
 - [ ] **4. Study what goes wrong.** In the 40.6% run, 186 of 256 answers use the same pattern, `(a-b)+c`, and
   validation accuracy fell to 2.7% partway through before recovering.
 - [ ] **5. Write the report** (8 pages maximum).
 
-**Not doing:** the "skip blank steps" experiment (random picking that avoids steps that only write padding) and any
-training of the 8B model. The first could go in the report as future work.
+**Not doing:** any training of the 8B model.
+
+## The "skip blank steps" experiment
+
+**The problem.** The model always takes 64 steps, but many of them only write blanks (padding) after the answer is
+finished. Training on those steps probably teaches it little about the puzzle. In our four main runs, this is the
+share of the training steps picked that were blank:
+
+| Steps | Seed 0 | Seed 1 |
+|---|---|---|
+| High-entropy | 10% | 7% |
+| Random | 57% | 58% |
+
+So there are two possible reasons why high-entropy wins:
+
+- **A:** Steps where the model is unsure really are better to train on.
+- **B:** High-entropy just wastes less training on blanks.
+
+**The experiment.** Train with random picking again, but only pick from steps that write real text (the
+`--exclude_padding` option in `train.py`). Everything else stays the same as the random runs at learning rate 1e-4.
+
+| Result | What it suggests |
+|---|---|
+| About the same as high-entropy (42.6%) | B: skipping blanks may be enough |
+| About the same as plain random (28.5%) | A: unsure steps are better to train on |
+| In between | Both may play a part |
+
+If an answer has fewer than 16 non-blank steps, we train on all of them, so these runs may train on fewer steps in
+total. The `pairs` value in each `log.jsonl` records how many were used (768 per iteration in the other runs).
+
+With two seeds, this is evidence, not proof. Each run takes about 1.5 hours on one A100.
 
 ## Files (`stepsel/`)
 
@@ -117,6 +156,8 @@ sbatch lr.sbatch 1e-4 0                     # high-entropy steps
 sbatch random_lr.sbatch 1e-4 0              # random steps, same settings
 sbatch lr.sbatch 1e-4 1                     # repeat both with seed 1
 sbatch random_lr.sbatch 1e-4 1
+sbatch random_skip.sbatch 1e-4 0            # random steps that skip blanks
+sbatch random_skip.sbatch 1e-4 1
 ```
 
 Training ran on one A100. A 120-iteration run takes about 1.5 hours and 33 GB of GPU memory.
