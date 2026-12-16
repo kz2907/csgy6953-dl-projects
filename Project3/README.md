@@ -20,6 +20,28 @@ Percent of problems solved on the paper's 256-problem test set, one seed per run
 Random steps at 1e-4 have not finished yet, so these results do not show which rule is better. In the 40.6%
 run, 186 of 256 answers have the form `(a-b)+c`, and validation accuracy dropped to 2.7% partway through training.
 
+## Experiment checklist
+
+All experiments use Countdown. RL runs train on 25% of the steps, starting from the warm-up model.
+
+**Done**
+- [x] Evaluate the untrained model: 0.0% (`baseline.sbatch`)
+- [x] Supervised warm-up (`sft.py`) and evaluation: 13.7% (`baseline.sbatch`)
+- [x] Random steps, lr 3e-5, seed 0: 19.1% (`random.sbatch`)
+- [x] High-entropy steps, lr 3e-5, seed 0: 22.3% (`he25.sbatch`)
+- [x] High-entropy steps, lr 1e-4, seed 0: 40.6% (`lr.sbatch`)
+- [x] High-entropy steps, lr 3e-4, seed 0: 17.2% (`lr.sbatch`)
+
+**Running**
+- [ ] Random steps, lr 1e-4, seed 0 (`random_lr.sbatch`)
+
+**To do**
+- [ ] High-entropy steps, lr 1e-4, seed 1
+- [ ] Random steps, lr 1e-4, seed 1
+- [ ] Extension (proposed): random steps that skip padding, lr 1e-4, seeds 0 and 1 (`--exclude_padding`)
+- [ ] Plot learning curves and final scores
+- [ ] Analyze failures: repeated answer patterns and unstable training
+
 ## Files (`stepsel/`)
 
 - `train.py`: RL training and evaluation
