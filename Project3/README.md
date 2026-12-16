@@ -1,46 +1,45 @@
-# Project 3: Which denoising steps should RL train on?
+# Project 3: Which steps should we train on?
 
-**Work in progress.** We fine-tune a small diffusion language model with RL on Countdown (combine three
-numbers to reach a target). The model writes each answer in 64 denoising steps, and RL updates only 16 (25%)
-of them. We ask whether choosing the highest-entropy steps beats choosing steps at random.
+**Status: in progress.** The report is due December 22, 2026.
 
-## Results so far
+## The idea
 
-Percent of problems solved on the paper's 256-problem test set, one seed per run:
+- **Task:** Countdown. The model gets three numbers and a target, and must write an equation that hits the target.
+- **Model:** a small diffusion language model. It writes each answer in 64 small steps.
+- **Training:** we use reinforcement learning (RL), which rewards correct answers. To save compute, we train on
+  only 16 of the 64 steps.
+- **Our question:** which 16 steps should we pick?
+  - **High-entropy** (the paper's method): the steps where the model was most unsure.
+  - **Random** (the baseline): any 16 steps.
 
-| Run | Learning rate | RL iterations | Solved |
-|---|---|---|---|
-| Before any training | - | 0 | 0.0% |
-| Supervised warm-up (start of every RL run) | - | 0 | 13.7% |
-| Random steps | 3e-5 | 80 | 19.1% |
-| High-entropy steps | 3e-5 | 80 | 22.3% |
-| High-entropy steps | 1e-4 | 120 | 40.6% |
-| High-entropy steps | 3e-4 | 120 | 17.2% |
+**We don't have an answer yet.** The best high-entropy run solved 40.6%, but random has not finished with the same
+settings, so there is nothing fair to compare it with.
 
-Random steps at 1e-4 have not finished yet, so these results do not show which rule is better. In the 40.6%
-run, 186 of 256 answers have the form `(a-b)+c`, and validation accuracy dropped to 2.7% partway through training.
+## Checklist
 
-## Experiment checklist
+### Done
 
-All experiments use Countdown. RL runs train on 25% of the steps, starting from the warm-up model.
+Scores are the percent of the paper's 256 test problems solved. Each run was done once.
 
-**Done**
-- [x] Evaluate the untrained model: 0.0% (`baseline.sbatch`)
-- [x] Supervised warm-up (`sft.py`) and evaluation: 13.7% (`baseline.sbatch`)
-- [x] Random steps, lr 3e-5, seed 0: 19.1% (`random.sbatch`)
-- [x] High-entropy steps, lr 3e-5, seed 0: 22.3% (`he25.sbatch`)
-- [x] High-entropy steps, lr 1e-4, seed 0: 40.6% (`lr.sbatch`)
-- [x] High-entropy steps, lr 3e-4, seed 0: 17.2% (`lr.sbatch`)
+| | What we ran | Learning rate | RL iterations | Solved | What it tells us |
+|---|---|---|---|---|---|
+| ✅ | Original model, no training | - | - | 0.0% | It can't do the task |
+| ✅ | Warm-up: trained on example answers, no RL | - | - | 13.7% | Starting point for every RL run |
+| ✅ | RL, random steps | 3e-5 | 80 | 19.1% | Slightly better than the warm-up |
+| ✅ | RL, high-entropy steps | 3e-5 | 80 | 22.3% | Too close to random to call |
+| ✅ | RL, high-entropy steps | 1e-4 | 120 | **40.6%** | Best score, but training was unstable |
+| ✅ | RL, high-entropy steps | 3e-4 | 120 | 17.2% | Learning rate is too high |
 
-**Running**
-- [ ] Random steps, lr 1e-4, seed 0 (`random_lr.sbatch`)
+### Still to do
 
-**To do**
-- [ ] High-entropy steps, lr 1e-4, seed 1
-- [ ] Random steps, lr 1e-4, seed 1
-- [ ] Extension (proposed): random steps that skip padding, lr 1e-4, seeds 0 and 1 (`--exclude_padding`)
-- [ ] Plot learning curves and final scores
-- [ ] Analyze failures: repeated answer patterns and unstable training
+- [ ] **1. Run random steps at learning rate 1e-4** (job submitted December 16). This is the fair comparison with the 40.6%.
+- [ ] **2. Repeat both methods at 1e-4 with a different random seed**, to check that the result wasn't luck.
+- [ ] **3. Test our own idea: random steps that skip blank ones.** About 60% of the steps random picks only fill
+  blank space after the answer, while high-entropy picks almost none. High-entropy might win only because it avoids them.
+- [ ] **4. Make plots** of learning curves and final scores.
+- [ ] **5. Study what goes wrong.** In the 40.6% run, 186 of 256 answers use the same pattern, `(a-b)+c`, and
+  validation accuracy fell to 2.7% partway through before recovering.
+- [ ] **6. Write the report** (8 pages maximum).
 
 ## Files (`stepsel/`)
 
