@@ -40,6 +40,10 @@ Scores are the percent of the paper's 256 test problems solved. Each run was don
   validation accuracy fell to 2.7% partway through before recovering.
 - [ ] **5. Write the report** (8 pages maximum).
 
+**Only if we have time**
+
+- [ ] Repeat the random and high-entropy runs at 1e-4 with a different random seed, to check that the result wasn't luck.
+
 ## Files (`stepsel/`)
 
 - `train.py`: RL training and evaluation
