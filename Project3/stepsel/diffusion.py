@@ -10,7 +10,7 @@ from dataclasses import dataclass
 import torch
 import torch.nn.functional as F
 
-RULES = ("high_entropy", "random", "low_entropy")
+RULES = ("high_entropy", "random", "uniform", "low_entropy")
 
 
 @dataclass
@@ -104,6 +104,14 @@ def select_steps(entropy, k, rule, *, exclude=None, generator=None):
     assert 1 <= k <= T
     if rule == "random":
         score = torch.rand(B, T, device=entropy.device, generator=generator)
+    elif rule == "uniform":
+        # The paper's "uniform" baseline: S = {floor(i*T/k) : i in [0:k-1]}, the same set for
+        # every completion. Scoring by distance to the nearest of those (rather than marking
+        # them 1 and the rest 0) keeps `exclude` meaningful: an excluded target falls back to
+        # its neighbour on the trajectory instead of to an arbitrary step.
+        steps_t = torch.arange(T, device=entropy.device)
+        targets = (torch.arange(k, device=entropy.device) * T) // k
+        score = -(steps_t[:, None] - targets[None, :]).abs().min(1).values.float().expand(B, T)
     else:
         score = entropy.float() if rule == "high_entropy" else -entropy.float()
     if exclude is not None:

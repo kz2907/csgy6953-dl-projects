@@ -23,19 +23,19 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 RUNS = Path(__file__).resolve().parent / "runs"
 
-# Categorical slots 1-4 (blue, orange, aqua, yellow), light and dark steps.
-# Validated with the data-viz validator: adjacent CVD dE 9.1 light / 8.4 dark,
-# normal-vision 22.9 / 19.8; slots 1-3 also clear the all-pairs gates.
-LIGHT = dict(series=("#2a78d6", "#eb6834", "#1baf7a", "#eda100"), surface="#fcfcfb",
-             ink="#0b0b0b", ink2="#52514e", grid="#e7e6e2")
-DARK = dict(series=("#3987e5", "#d95926", "#199e70", "#c98500"), surface="#1a1a19",
-            ink="#ffffff", ink2="#c3c2b7", grid="#383835")
+# Categorical slots 1-6 (blue, orange, aqua, yellow, magenta, green), light and dark steps.
+# Six categorical slots, enough for one per method below. Validated with the data-viz
+# validator in this order: adjacent CVD dE 9.1 light / 8.4 dark, normal-vision 19.6 / 19.3.
+LIGHT = dict(series=("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300"),
+             surface="#fcfcfb", ink="#0b0b0b", ink2="#52514e", grid="#e7e6e2")
+DARK = dict(series=("#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#008300"),
+            surface="#1a1a19", ink="#ffffff", ink2="#c3c2b7", grid="#383835")
 
 # Fixed hue order per method. A method absent from runs/ simply does not appear.
-METHODS = ("high_entropy", "random", "random+nopad", "high_entropy+nopad", "low_entropy")
+METHODS = ("high_entropy", "random", "random+nopad", "uniform", "high_entropy+nopad", "low_entropy")
 LABELS = {"high_entropy": "High-entropy", "random": "Random",
-          "random+nopad": "Random, no blank steps", "high_entropy+nopad": "High-entropy, no blank steps",
-          "low_entropy": "Low-entropy"}
+          "random+nopad": "Random, no blank steps", "uniform": "Uniform (evenly spaced)",
+          "high_entropy+nopad": "High-entropy, no blank steps", "low_entropy": "Low-entropy"}
 
 
 def method_of(cfg):

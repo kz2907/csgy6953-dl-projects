@@ -7,7 +7,7 @@ import torch.nn.functional as F
 from transformers import Qwen3Config, Qwen3ForCausalLM
 
 import tasks
-from diffusion import padding_steps, rollout, select_steps, step_logps
+from diffusion import RULES, padding_steps, rollout, select_steps, step_logps
 
 MASK = 60
 
@@ -64,7 +64,11 @@ def test_selection_rules():
     pick = lambda rule, k, **kw: select_steps(ent, k, rule, **kw)
     assert set(pick("high_entropy", 2)[0][0].tolist()) == {1, 3}
     assert set(pick("low_entropy", 2)[0][0].tolist()) == {0, 4}
-    for rule in ("high_entropy", "random", "low_entropy"):  # at 100% every rule picks the same set
+    # Uniform is evenly spaced and ignores entropy: T=6, k=3 -> {0, 2, 4}.
+    s, v = pick("uniform", 3)
+    assert v.all() and s.sort(1).values.tolist() == [[0, 2, 4]] * 2
+    assert set(pick("uniform", 2)[0][0].tolist()) == {0, 3}
+    for rule in RULES:  # at 100% every rule picks the same set, so the rules must agree there
         s, v = pick(rule, 6)
         assert v.all() and s.sort(1).values.tolist() == [list(range(6))] * 2
     many = torch.rand(6000, 6)
