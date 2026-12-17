@@ -54,6 +54,7 @@ gap varies a lot between seeds. The seed 1 runs are jobs 81067 (high-entropy) an
 
 - [x] **1. Score the paper's checkpoints** (job 81287). See [RESULTS.md](RESULTS.md).
 - [x] **2. Run the "skip blank steps" experiment** (jobs 81291 and 81292). See [RESULTS.md](RESULTS.md).
+- [x] **2b. Run low-entropy steps, skipping blanks** (jobs 81645 and 81646). See [RESULTS.md](RESULTS.md).
 - [ ] **3. Make plots** of learning curves and final scores.
 - [ ] **4. Study what goes wrong.** In the 40.6% run, 186 of 256 answers use the same pattern, `(a-b)+c`, and
   validation accuracy fell to 2.7% partway through before recovering.
@@ -102,7 +103,7 @@ total. The `pairs` value in each `log.jsonl` records how many were used (768 per
 - `probe.py`: early diagnostic script
 - `eval_paper.sbatch`, `score_paper.py`: score the paper's released checkpoints with the authors' code
 - `*.sbatch`: Slurm jobs
-- `runs/`: saved configs, metrics and sample outputs (no model weights)
+- `runs/`: saved configs, metrics and sample outputs (no model weights; the warm-up checkpoint is on Hugging Face, see [Run our experiment](#run-our-experiment))
 
 ## Setup
 
@@ -138,16 +139,27 @@ The authors' scorer uses `tiktoken`, which downloads a file the first time it ru
 
 ### Run our experiment
 
-From `stepsel/`. The second argument is the random seed (default 0):
+From `stepsel/`. Every run starts from the warm-up checkpoint. To skip the warm-up, download ours from
+[kz2907/p3-sft-warmup](https://huggingface.co/kz2907/p3-sft-warmup) (1.2 GB):
 
 ```bash
-python sft.py --out runs/pilot2_79695/sft   # warm-up; weights are not in this repo
+hf download kz2907/p3-sft-warmup --local-dir runs/pilot2_79695/sft
+```
+
+It needs this repo's code to load, because the model class is custom (`A2DQwen3LMHeadModel`).
+
+The second argument is the random seed (default 0):
+
+```bash
+python sft.py --out runs/pilot2_79695/sft   # warm-up, or download it as above
 sbatch lr.sbatch 1e-4 0                     # high-entropy steps
 sbatch random_lr.sbatch 1e-4 0              # random steps, same settings
 sbatch lr.sbatch 1e-4 1                     # repeat both with seed 1
 sbatch random_lr.sbatch 1e-4 1
 sbatch random_skip.sbatch 1e-4 0            # random steps that skip blanks
 sbatch random_skip.sbatch 1e-4 1
+sbatch low_skip.sbatch 1e-4 0               # lowest-entropy steps that skip blanks
+sbatch low_skip.sbatch 1e-4 1
 ```
 
 Training ran on one A100. A 120-iteration run takes about 1.5 hours and 33 GB of GPU memory.
