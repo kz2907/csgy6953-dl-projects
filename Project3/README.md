@@ -55,6 +55,7 @@ gap varies a lot between seeds. The seed 1 runs are jobs 81067 (high-entropy) an
 - [x] **1. Score the paper's checkpoints** (job 81287). See [RESULTS.md](RESULTS.md).
 - [x] **2. Run the "skip blank steps" experiment** (jobs 81291 and 81292). See [RESULTS.md](RESULTS.md).
 - [x] **2b. Run low-entropy steps, skipping blanks** (jobs 81645 and 81646). See [RESULTS.md](RESULTS.md).
+- [x] **2c. Run uniform steps, skipping blanks** (jobs 84391 and 84392). See [RESULTS.md](RESULTS.md).
 - [ ] **3. Make plots** of learning curves and final scores. `stepsel/plots.py` draws them and
   `stepsel/figures/` holds the current versions; it finds runs by itself, so re-run it when a new run lands.
 - [ ] **4. Study what goes wrong.** In the 40.6% run, 186 of 256 answers use the same pattern, `(a-b)+c`, and

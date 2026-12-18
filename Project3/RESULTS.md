@@ -1,6 +1,6 @@
 # Project 3 results
 
-Updated December 17, 2026. See the [README](README.md) for the question, the setup and how to run everything.
+Updated December 18, 2026. See the [README](README.md) for the question, the setup and how to run everything.
 
 ## Summary
 
@@ -9,6 +9,8 @@ Updated December 17, 2026. See the [README](README.md) for the question, the set
   about 60% of the gap.
 - **Low-entropy steps did worst: 28.7%,** below random even with blanks skipped, and training became unstable.
   So which non-blank steps you pick matters in both directions.
+- **Evenly spaced (uniform) steps, skipping blanks, scored 35.2%,** close to random skipping blanks and below
+  high-entropy.
 - **The paper's released models scored within about 2 points of the paper's first version (v1),** but 8 to 11 points below
   the higher numbers in v2 and v3. The released checkpoints may be the v1 models; we have not confirmed this.
 
@@ -24,6 +26,7 @@ Percent solved on the paper's 256 test problems:
 |---|---|---|---|
 | High-entropy | 40.6% | 44.5% | **42.6%** |
 | Random, skipping blanks | 35.5% | 38.3% | **36.9%** |
+| Uniform, skipping blanks | 34.0% | 36.3% | **35.2%** |
 | Random | 33.6% | 23.4% | **28.5%** |
 | Low-entropy, skipping blanks | 33.2% | 24.2% | **28.7%** |
 
@@ -33,6 +36,7 @@ Percent solved on our own 256-problem test split:
 |---|---|---|---|
 | High-entropy | 30.9% | 34.4% | **32.6%** |
 | Random, skipping blanks | 28.9% | 32.8% | **30.9%** |
+| Uniform, skipping blanks | 25.4% | 28.9% | **27.1%** |
 | Random | 29.7% | 19.5% | **24.6%** |
 | Low-entropy, skipping blanks | 25.4% | 18.4% | **21.9%** |
 
@@ -71,9 +75,20 @@ average entropy over all steps then rose in both low-entropy runs and did not co
 | Low-entropy (seed 0) | 0.20 | 4.37 | 5.44 |
 | Low-entropy (seed 1) | 0.21 | 3.91 | 4.81 |
 
-Its drift from the starting model was also the largest (average KL 0.40 and 0.59, vs. 0.20 to 0.35 for the others).
+Its drift from the starting model was also the largest (average KL 0.40 and 0.59, vs. 0.07 to 0.35 for the others).
 This points to unstable training, but we have not tested that directly, for example with a stronger KL penalty or a
 lower learning rate.
+
+### Uniform steps, skipping blanks
+
+Uniform picks evenly spaced steps among the non-blank ones and ignores entropy. The paper's uniform rule spaces them over
+all steps, so this is not an exact copy of its baseline.
+
+- **Against random skipping blanks:** 1.6 to 3.9 points lower, on both seeds and both test sets. With two seeds, that is
+  too small to say uniform is worse.
+- **Against high-entropy:** 7.4 points lower on the paper's test set and 5.5 lower on ours.
+- **Training:** average KL was 0.11 and 0.07, the lowest of these methods. Seed 0 wobbled at the very end: in iteration
+  120, only 40% of the training answers were correctly formatted. The final evaluations were still 98 to 99% formatted.
 
 ### How sure are we?
 
@@ -109,5 +124,6 @@ All folders are in `stepsel/runs/`. Final scores are the iteration 120 `eval` li
 | Random, skipping blanks | `random_skip_81291` | `random_skip_81292` |
 | Random | `random_lr_80198` | `random_lr_81068` |
 | Low-entropy, skipping blanks | `low_skip_81645` | `low_skip_81646` |
+| Uniform, skipping blanks | `uniform_84391` | `uniform_84392` |
 
 The checkpoint scores are in `paper_eval_81287/scores.json`.

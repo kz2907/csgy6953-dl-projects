@@ -27,8 +27,7 @@ language model
 - Countdown task, reward, 0.6B model, warm-up
 - Baseline: random steps
 - The paper's rule: high-entropy steps
-- Our controls: random skipping blanks, low-entropy skipping blanks
-- Uniform skipping blanks: see [TO FILL IN] in section 4
+- Our controls: random skipping blanks, low-entropy skipping blanks, uniform skipping blanks
 - Settings: learning rate 1e-4, 120 iterations, up to 16 of 64 steps, two seeds, one A100
 - Evaluation: separate train, validation and test splits, plus the paper's 256 test problems
 - Fairness: same model, prompts per seed, iterations and nearly the same number of training pairs
@@ -43,30 +42,28 @@ language model
   |---|---|---|
   | High-entropy | 42.6% | 32.6% |
   | Random, skipping blanks | 36.9% | 30.9% |
+  | Uniform, skipping blanks | 35.2% | 27.1% |
   | Low-entropy, skipping blanks | 28.7% | 21.9% |
   | Random | 28.5% | 24.6% |
-  | Uniform, skipping blanks | [TO FILL IN] | [TO FILL IN] |
 
 - **Investigation 1, blanks:** 57 to 58% of random's steps were blank. Skipping them closes about 60% of the gap
 - **Investigation 2, low-entropy:** worse than random with blanks skipped, on both seeds and both test sets
 - **Learning rate:** 3e-5, 1e-4 and 3e-4 for high-entropy (one line; table in the appendix)
 - **Figures** (on Pippa's branch, `stepsel/figures/`): learning curves, final scores by seed
 
-### [TO FILL IN] Pippa's experiments
+### Pippa's experiments
 
-**Uniform steps, skipping blanks** (code is on `project3-uniform-lowentropy`; no results pushed as of December 18)
+**Uniform steps, skipping blanks** (jobs 84391 and 84392, on `project3-uniform-lowentropy`)
 
 - What it tests: do evenly spaced non-blank steps do as well as random or high-entropy ones?
 - Difference from the paper: its uniform rule covers all steps, ours only the non-blank ones
-- Settings: [TO FILL IN: confirm learning rate 1e-4, 120 iterations, seeds 0 and 1]
-- Paper's test set: seed 0 [TO FILL IN], seed 1 [TO FILL IN], average [TO FILL IN]
-- Our test split: seed 0 [TO FILL IN], seed 1 [TO FILL IN], average [TO FILL IN]
-- What we learned: [TO FILL IN]
+- Settings: learning rate 1e-4, 120 iterations, seeds 0 and 1 (confirmed from the run configs)
+- Paper's test set: seed 0 34.0%, seed 1 36.3%, average 35.2%
+- Our test split: seed 0 25.4%, seed 1 28.9%, average 27.1%
+- What we learned: close to random skipping blanks (1.6 to 3.9 points lower, too small to separate with two seeds) and
+  below high-entropy (by 7.4 and 5.5 points). Even spacing did not help beyond skipping blanks
 
 **Any other experiments:** [TO FILL IN, or delete]
-
-If there are no results in time, delete this section and the uniform lines in the method and the table above, and list uniform
-under next steps.
 
 ## 5. What goes wrong (~1 page)
 
