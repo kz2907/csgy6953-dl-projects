@@ -56,6 +56,12 @@ def label_of(method):
     return LABELS.get(method, method.replace("_", "-").replace("+nopad", ", no blank steps"))
 
 
+def short_of(method):
+    """Two-line form for bar tick labels, where one bar group is far too narrow for the
+    full name: "Low-entropy, no blank steps" alone overruns its neighbours."""
+    return label_of(method).replace(", no blank steps", "\nno blanks").replace(" (evenly spaced)", "")
+
+
 def run_order(run):
     return run["lr"], rank(run["method"]), run["seed"]
 
@@ -206,7 +212,8 @@ def fig_final(trained, refs, C, out):
         ax.annotate("warm-up\n(paper test)", (1.01, base), xycoords=("axes fraction", "data"),
                     va="center", ha="left", fontsize=7, color=C["ink2"])
     ax.set_xticks(range(len(runs)))
-    ax.set_xticklabels([f"{label_of(r['method'])}\nlr {r['lr']:g}, seed {r['seed']}" for r in runs], fontsize=8, color=C["ink2"])
+    ax.set_xticklabels([f"{short_of(r['method'])}\nlr {r['lr']:g}, seed {r['seed']}" for r in runs],
+                       fontsize=7.5, color=C["ink2"])
     legend(fig, C, [b for b in bars], [label for _, label in splits])
     save(fig, C, out / "final.png")
 

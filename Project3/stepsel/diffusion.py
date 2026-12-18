@@ -105,13 +105,17 @@ def select_steps(entropy, k, rule, *, exclude=None, generator=None):
     if rule == "random":
         score = torch.rand(B, T, device=entropy.device, generator=generator)
     elif rule == "uniform":
-        # The paper's "uniform" baseline: S = {floor(i*T/k) : i in [0:k-1]}, the same set for
-        # every completion. Scoring by distance to the nearest of those (rather than marking
-        # them 1 and the rest 0) keeps `exclude` meaningful: an excluded target falls back to
-        # its neighbour on the trajectory instead of to an arbitrary step.
-        steps_t = torch.arange(T, device=entropy.device)
-        targets = (torch.arange(k, device=entropy.device) * T) // k
-        score = -(steps_t[:, None] - targets[None, :]).abs().min(1).values.float().expand(B, T)
+        # The paper's "uniform" baseline: S = {floor(i*T/k) : i in [0:k-1]}, evenly spaced
+        # along the trajectory. The spacing is measured over the *eligible* steps, so with
+        # --exclude_padding the k picks spread evenly across the non-blank steps instead of
+        # bunching up against the last one. Without `exclude` the rank is the step index and
+        # this is exactly the formula above. Scoring by distance to the nearest target (rather
+        # than marking targets 1 and the rest 0) breaks ties towards a neighbouring step.
+        eligible = torch.ones_like(entropy, dtype=torch.bool) if exclude is None else ~exclude
+        rank = eligible.cumsum(1) - 1                              # (B, T) index among eligible
+        n = eligible.sum(1, keepdim=True)                           # (B, 1) eligible count
+        targets = (torch.arange(k, device=entropy.device) * n) // k  # (B, k)
+        score = -(rank[:, :, None] - targets[:, None, :]).abs().amin(-1).float()
     else:
         score = entropy.float() if rule == "high_entropy" else -entropy.float()
     if exclude is not None:

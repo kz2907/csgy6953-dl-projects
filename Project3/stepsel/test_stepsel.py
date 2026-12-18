@@ -80,6 +80,18 @@ def test_selection_rules():
     excl = torch.tensor([[0, 0, 0, 0, 1, 0]] * 2, dtype=torch.bool)  # the lowest-entropy step is padding
     s, v = pick("low_entropy", 2, exclude=excl)
     assert v.all() and set(s[0].tolist()) == {0, 2}
+    # Uniform spaces itself over the eligible steps, so excluding the tail spreads the picks
+    # across what is left instead of bunching them against the last eligible step. Here rows
+    # 0 and 1 keep 4 and 6 steps: k=2 -> ranks 0 and 2, i.e. {0, 2} and {0, 2}.
+    excl = torch.tensor([[0, 0, 0, 0, 1, 1], [0] * 6], dtype=torch.bool)
+    s, v = pick("uniform", 2, exclude=excl)
+    assert v.all() and s.sort(1).values.tolist() == [[0, 2], [0, 3]]
+    big = torch.rand(1, 64)
+    tail = torch.zeros(1, 64, dtype=torch.bool)
+    tail[0, 40:] = True  # the answer ends at step 40; the rest write blanks
+    s, v = select_steps(big, 16, "uniform", exclude=tail)
+    assert v.all() and not tail.gather(1, s).any() and len(set(s[0].tolist())) == 16
+    assert s.max() < 40 and (s.sort(1).values.diff() >= 2).all()  # spread out, not clustered
 
 
 def test_padding_steps():
