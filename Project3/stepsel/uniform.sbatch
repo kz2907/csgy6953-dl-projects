@@ -10,7 +10,9 @@
 source /scratch/kz2907/dl_proj3/stepsel/env.sh
 export HF_HUB_OFFLINE=1
 set -e
-# Evenly spaced steps: the paper's third baseline, which beat random in its Figure 4a.
-# Identical to lr.sbatch except for --rule. Usage: sbatch uniform.sbatch 1e-4 0
-python train.py --model runs/pilot2_79695/sft --task countdown --rule uniform --frac 0.25 \
+# Evenly spaced steps, never picking blank (padding-only) ones: random_skip.sbatch with
+# --rule uniform. The paper's third baseline, which beat random in its Figure 4a. Skipping
+# blanks keeps it comparable to the other +nopad arms, so the only thing that varies is
+# which non-blank steps get picked. Usage: sbatch uniform.sbatch 1e-4 0
+python train.py --model runs/pilot2_79695/sft --task countdown --rule uniform --exclude_padding --frac 0.25 \
   --lr $1 --seed ${2:-0} --iters 120 --eval_every 20 --out runs/uniform_$SLURM_JOB_ID/uniform_lr$1

@@ -32,18 +32,32 @@ DARK = dict(series=("#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#008
             surface="#1a1a19", ink="#ffffff", ink2="#c3c2b7", grid="#383835")
 
 # Fixed hue order per method. A method absent from runs/ simply does not appear.
-METHODS = ("high_entropy", "random", "random+nopad", "uniform", "high_entropy+nopad", "low_entropy")
+# `+nopad` means --exclude_padding: blank (padding-only) steps are never picked.
+METHODS = ("high_entropy", "random", "random+nopad", "uniform+nopad", "low_entropy+nopad",
+           "high_entropy+nopad")
 LABELS = {"high_entropy": "High-entropy", "random": "Random",
-          "random+nopad": "Random, no blank steps", "uniform": "Uniform (evenly spaced)",
-          "high_entropy+nopad": "High-entropy, no blank steps", "low_entropy": "Low-entropy"}
+          "random+nopad": "Random, no blank steps",
+          "uniform+nopad": "Uniform (evenly spaced), no blank steps",
+          "low_entropy+nopad": "Low-entropy, no blank steps",
+          "high_entropy+nopad": "High-entropy, no blank steps"}
 
 
 def method_of(cfg):
     return cfg["rule"] + ("+nopad" if cfg.get("exclude_padding") else "")
 
 
+def rank(method):
+    """Hue/sort slot. An unlisted method sorts last rather than crashing the script,
+    so an exploratory run still plots (in a reused hue) without editing this file."""
+    return METHODS.index(method) if method in METHODS else len(METHODS)
+
+
+def label_of(method):
+    return LABELS.get(method, method.replace("_", "-").replace("+nopad", ", no blank steps"))
+
+
 def run_order(run):
-    return run["lr"], METHODS.index(run["method"]), run["seed"]
+    return run["lr"], rank(run["method"]), run["seed"]
 
 
 def seed_alpha(run):
@@ -144,7 +158,7 @@ def fig_curves(trained, refs, C, out, split="val"):
             rows = [r for r in run["eval"] if r["split"] == split]
             if not rows:
                 continue
-            color = C["series"][METHODS.index(run["method"]) % len(C["series"])]
+            color = C["series"][rank(run["method"]) % len(C["series"])]
             x = [r["iter"] for r in rows]
             y = [r["solved"] * 100 for r in rows]
             line, = ax.plot(x, y, color=color, alpha=seed_alpha(run), linewidth=2, marker="o", markersize=4,
@@ -157,8 +171,8 @@ def fig_curves(trained, refs, C, out, split="val"):
         ax.set_xlim(left=0)
     axes[0][0].set_ylabel(f"{split} solved", color=C["ink2"], fontsize=8)
     axes[0][0].set_ylim(0, None)
-    order = [m for m in METHODS if m in seen]
-    legend(fig, C, [seen[m] for m in order], [LABELS[m] for m in order])
+    order = sorted(seen, key=rank)
+    legend(fig, C, [seen[m] for m in order], [label_of(m) for m in order])
     save(fig, C, out / "curves.png")
 
 
@@ -192,7 +206,7 @@ def fig_final(trained, refs, C, out):
         ax.annotate("warm-up\n(paper test)", (1.01, base), xycoords=("axes fraction", "data"),
                     va="center", ha="left", fontsize=7, color=C["ink2"])
     ax.set_xticks(range(len(runs)))
-    ax.set_xticklabels([f"{LABELS[r['method']]}\nlr {r['lr']:g}, seed {r['seed']}" for r in runs], fontsize=8, color=C["ink2"])
+    ax.set_xticklabels([f"{label_of(r['method'])}\nlr {r['lr']:g}, seed {r['seed']}" for r in runs], fontsize=8, color=C["ink2"])
     legend(fig, C, [b for b in bars], [label for _, label in splits])
     save(fig, C, out / "final.png")
 
@@ -216,7 +230,7 @@ def fig_diagnostics(trained, C, out):
             rows = run["train"]
             if not rows or key not in rows[0]:
                 continue
-            color = C["series"][METHODS.index(run["method"]) % len(C["series"])]
+            color = C["series"][rank(run["method"]) % len(C["series"])]
             # Learning rate rides on line style, so hue stays free for the method.
             ls = {0: "-", 1: (0, (5, 2)), 2: (0, (1.5, 1.8))}[sorted({r["lr"] for r in trained}).index(run["lr"]) % 3]
             line, = ax.plot([r["iter"] for r in rows], roll([r[key] * scale for r in rows]),
@@ -224,8 +238,8 @@ def fig_diagnostics(trained, C, out):
             seen[(run["method"], run["lr"], run["seed"])] = line
         ax.set_xlim(left=0)
         ax.set_ylim(bottom=0)
-    order = sorted(seen, key=lambda t: (METHODS.index(t[0]), *t[1:]))
-    legend(fig, C, [seen[t] for t in order], [f"{LABELS[m]}, lr {lr:g}, seed {seed}" for m, lr, seed in order])
+    order = sorted(seen, key=lambda t: (rank(t[0]), *t[1:]))
+    legend(fig, C, [seen[t] for t in order], [f"{label_of(m)}, lr {lr:g}, seed {seed}" for m, lr, seed in order])
     fig.tight_layout(h_pad=2.0, w_pad=2.0)
     save(fig, C, out / "diagnostics.png")
 
@@ -261,7 +275,7 @@ def fig_collapse(trained, refs, C, out):
     if not runs:
         return
     stats = [answer_stats(r) for r in runs]
-    names = [("Warm-up (no RL)" if r["cfg"].get("eval_only") else f"{LABELS[r['method']]}, lr {r['lr']:g}, seed {r['seed']}")
+    names = [("Warm-up (no RL)" if r["cfg"].get("eval_only") else f"{label_of(r['method'])}, lr {r['lr']:g}, seed {r['seed']}")
              for r in runs]
     fig, axes = plt.subplots(1, 2, figsize=(7.4, 0.42 * len(runs) + 1.9), sharey=True)
     for ax, (key, title) in zip(axes, [("top_share", "Share using the most common template"),
@@ -295,7 +309,7 @@ def write_summary(trained, refs, out):
             row = final(r, split)
             cells.append(f"{row['solved'] * 100:.1f}" if row else "-")
         method = "untrained" if "sft" not in str(r["cfg"]["model"]) else (
-            "warm-up only" if r["cfg"].get("eval_only") else LABELS[r["method"]])
+            "warm-up only" if r["cfg"].get("eval_only") else label_of(r["method"]))
         lr = "-" if r["cfg"].get("eval_only") else f"{r['lr']:g}"
         seed = "-" if r["cfg"].get("eval_only") else str(r["seed"])
         iters = "-" if r["cfg"].get("eval_only") else str(r["cfg"]["iters"])
