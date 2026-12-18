@@ -12,9 +12,9 @@
   - **High-entropy** (the paper's method): the steps where the model was most unsure.
   - **Random** (the baseline): any 16 steps.
 
-**High-entropy is ahead so far, but we don't know why yet.** With the same settings, it beat random with both random
-seeds, solving 42.6% on average vs. 28.5%. Two seeds are too few to be sure. High-entropy might also win only because
-it avoids steps that write blanks (see "The skip blank steps experiment" below).
+**High-entropy is ahead so far, and avoiding blank steps seems to explain part of its lead.** It solved 42.6% on average,
+vs. 36.9% for random steps that skip blanks and 28.5% for plain random. Two seeds are too few to be sure.
+**See [RESULTS.md](RESULTS.md) for all the main results.**
 
 ## Plan
 
@@ -50,20 +50,11 @@ We then repeated the two main runs (learning rate 1e-4, 120 iterations) with see
 High-entropy also won with both seeds on our own test split (30.9% vs. 29.7%, then 34.4% vs. 19.5%). The size of the
 gap varies a lot between seeds. The seed 1 runs are jobs 81067 (high-entropy) and 81068 (random).
 
-### Still to do
+### Remaining steps
 
-- [ ] **1. Score the paper's checkpoints** (job 81287, started December 16). Percent solved on the same 256
-  problems, with 128-token answers:
-
-  | LLaDA-8B model | Paper | Ours |
-  |---|---|---|
-  | Original, no RL | 20.7% | pending |
-  | EGSPO (high-entropy steps) | 82.0% | pending |
-  | EGSPO-SA (the paper's full method) | 84.0% | pending |
-
-- [ ] **2. Run the "skip blank steps" experiment** (explained below). Started December 16.
-  - Seed 0: job 81291
-  - Seed 1: job 81292
+- [x] **1. Score the paper's checkpoints** (job 81287). See [RESULTS.md](RESULTS.md).
+- [x] **2. Run the "skip blank steps" experiment** (jobs 81291 and 81292). See [RESULTS.md](RESULTS.md).
+- [x] **2b. Run low-entropy steps, skipping blanks** (jobs 81645 and 81646). See [RESULTS.md](RESULTS.md).
 - [ ] **3. Make plots** of learning curves and final scores. `stepsel/plots.py` draws them and
   `stepsel/figures/` holds the current versions; it finds runs by itself, so re-run it when a new run lands.
 - [ ] **4. Study what goes wrong.** In the 40.6% run, 186 of 256 answers use the same pattern, `(a-b)+c`, and
@@ -100,7 +91,7 @@ So there are two possible reasons why high-entropy wins:
 If an answer has fewer than 16 non-blank steps, we train on all of them, so these runs may train on fewer steps in
 total. The `pairs` value in each `log.jsonl` records how many were used (768 per iteration in the other runs).
 
-With two seeds, this is evidence, not proof. Each run takes about 1.5 hours on one A100.
+**The result:** in between, at 36.9% (see [RESULTS.md](RESULTS.md)). With two seeds, this is evidence, not proof. Each run takes about 1.5 hours on one A100.
 
 ## Files (`stepsel/`)
 
@@ -114,7 +105,7 @@ With two seeds, this is evidence, not proof. Each run takes about 1.5 hours on o
 - `probe.py`: early diagnostic script
 - `eval_paper.sbatch`, `score_paper.py`: score the paper's released checkpoints with the authors' code
 - `*.sbatch`: Slurm jobs
-- `runs/`: saved configs, metrics and sample outputs (no model weights)
+- `runs/`: saved configs, metrics and sample outputs (no model weights; the warm-up checkpoint is on Hugging Face, see [Run our experiment](#run-our-experiment))
 
 ## Setup
 
@@ -150,16 +141,27 @@ The authors' scorer uses `tiktoken`, which downloads a file the first time it ru
 
 ### Run our experiment
 
-From `stepsel/`. The second argument is the random seed (default 0):
+From `stepsel/`. Every run starts from the warm-up checkpoint. To skip the warm-up, download ours from
+[kz2907/p3-sft-warmup](https://huggingface.co/kz2907/p3-sft-warmup) (1.2 GB):
 
 ```bash
-python sft.py --out runs/pilot2_79695/sft   # warm-up; weights are not in this repo
+hf download kz2907/p3-sft-warmup --local-dir runs/pilot2_79695/sft
+```
+
+It needs this repo's code to load, because the model class is custom (`A2DQwen3LMHeadModel`).
+
+The second argument is the random seed (default 0):
+
+```bash
+python sft.py --out runs/pilot2_79695/sft   # warm-up, or download it as above
 sbatch lr.sbatch 1e-4 0                     # high-entropy steps
 sbatch random_lr.sbatch 1e-4 0              # random steps, same settings
 sbatch lr.sbatch 1e-4 1                     # repeat both with seed 1
 sbatch random_lr.sbatch 1e-4 1
 sbatch random_skip.sbatch 1e-4 0            # random steps that skip blanks
 sbatch random_skip.sbatch 1e-4 1
+sbatch low_skip.sbatch 1e-4 0               # lowest-entropy steps that skip blanks
+sbatch low_skip.sbatch 1e-4 1
 ```
 
 Figures and a results table, from whatever is in `runs/` (needs only matplotlib, no GPU):

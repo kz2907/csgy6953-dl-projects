@@ -77,6 +77,9 @@ def test_selection_rules():
     excl = torch.tensor([[0, 1, 0, 1, 1, 1]] * 2, dtype=torch.bool)
     s, v = pick("high_entropy", 3, exclude=excl)
     assert v.sum(1).tolist() == [2, 2] and set(s[0][v[0]].tolist()) == {0, 2}
+    excl = torch.tensor([[0, 0, 0, 0, 1, 0]] * 2, dtype=torch.bool)  # the lowest-entropy step is padding
+    s, v = pick("low_entropy", 2, exclude=excl)
+    assert v.all() and set(s[0].tolist()) == {0, 2}
 
 
 def test_padding_steps():
