@@ -9,7 +9,8 @@ Updated December 17, 2026. See the [README](README.md) for the question, the set
   about 60% of the gap.
 - **Low-entropy steps did worst: 28.7%,** below random even with blanks skipped, and training became unstable.
   So which non-blank steps you pick matters in both directions.
-- **The paper's trained models scored 8 to 11 points below the published numbers** when we ran them. We don't know why yet.
+- **The paper's released models scored within about 2 points of the paper's first version (v1),** but 8 to 11 points below
+  the higher numbers in v2 and v3. The released checkpoints may be the v1 models; we have not confirmed this.
 
 We ran only two seeds per method, so the comparisons between methods are evidence, not proof.
 
@@ -56,7 +57,8 @@ because it wastes less training on blanks. Picking randomly among the non-blank 
 
 If entropy didn't matter once blanks are skipped, picking the *most confident* non-blank steps should score about the
 same as random. It scored 28.7%, 8.2 points below random with blanks skipped (0% blanks picked, same 768 pairs per
-iteration). So the ranking is high-entropy > random > low-entropy, all with blanks skipped.
+iteration). So the ranking is high-entropy > random > low-entropy. Random and low-entropy skipped blanks;
+high-entropy did not, but only 7 to 10% of its picked steps were blank.
 
 The logs suggest why. At the start, the picked steps' average entropy was 0.08 for low-entropy, 0.50 for random with
 blanks skipped and 0.79 for high-entropy: low-entropy trains on steps the model is already almost sure of. The model's
@@ -86,15 +88,16 @@ lower learning rate.
 
 Scored with the authors' own evaluation script on the same 256 problems, with 128-token answers (job 81287):
 
-| LLaDA-8B model | Paper | Ours |
-|---|---|---|
-| Original, no RL | 20.7% | 20.7% (53/256) |
-| EGSPO (high-entropy steps) | 82.0% | 71.1% (182/256) |
-| EGSPO-SA (the paper's full method) | 84.0% | 76.2% (195/256) |
+| LLaDA-8B model | Paper v1 (March 2026) | Paper v2 and v3 (May, November 2026) | Ours |
+|---|---|---|---|
+| Original, no RL | 20.7% | 20.7% | 20.7% (53/256) |
+| EGSPO (high-entropy steps) | 70.3% | 82.0% | 71.1% (182/256) |
+| EGSPO-SA (the paper's full method) | 78.5% | 84.0% | 76.2% (195/256) |
 
-The original model matches, and the ranking is the same as in the paper. Both trained models score lower than
-published. The released checkpoints or evaluation settings may differ from the ones behind the paper's numbers, but we
-have not checked this.
+The original model matches, and the ranking is the same as in the paper. The paper's Countdown scores for its trained
+models went up between [v1](https://arxiv.org/html/2603.12554v1) and [v2](https://arxiv.org/html/2603.12554v2). Ours are
+within about 2 points of v1 and 8 to 11 points below v2 and v3. The released checkpoints may be the ones behind v1, but we
+have not confirmed this.
 
 ## Where the numbers come from
 
