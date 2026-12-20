@@ -2,7 +2,9 @@ __pycache__/
 .pytest_cache/
 .venv/
 egspo-dllm-rl/
-stepsel/logs/
+logs/*
+!logs/.gitkeep
 *.safetensors
 *.pt
 *.bin
+.ipynb_checkpoints/
